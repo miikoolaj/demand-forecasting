@@ -1,0 +1,21 @@
+# data, forecasts and tracking are reproducible, so they stay out of git
+/data/
+mlflow.db*
+mlruns/
+
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+.terraform/
+*.tfstate*
+.env
+.idea/
+.vscode/
+.DS_Store

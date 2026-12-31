@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much should the store order today?</title>
+<meta name="description" content="A forecast, the order it leads to and what the store really sold. Built on public Walmart data (M5).">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>How much should the store order today?</h1>
+    <p>Pick a product. You will see the forecast made on the evening of 24 April 2016, the order it leads to,
+    and what the store really sold afterwards. The forecast comes from Chronos-3, which saw only the sales
+    before that day.</p>
+  </header>
+
+  <form class="controls" id="controls">
+    <label>Store <select id="store"></select></label>
+    <label>Product <select id="item"></select></label>
+    <span class="examples" id="examples">Try:</span>
+  </form>
+
+  <div class="planner">
+    <section class="card" aria-labelledby="order-title">
+      <h2 id="order-title">The order</h2>
+      <form id="inputs">
+        <label>In the store now <input id="on-hand" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+        <label>Already on the way <input id="on-way" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+        <label class="wide">Chance that the stock lasts: <output id="level-text"></output>
+          <input id="level" type="range" min="0" max="29" step="1"></label>
+      </form>
+      <p class="hero" aria-live="polite">Order <strong id="order"></strong></p>
+      <table class="sum">
+        <tbody>
+          <tr><th scope="row">Expected sales in 10 days</th><td id="expected"></td></tr>
+          <tr><th scope="row">Safety margin</th><td id="margin"></td></tr>
+          <tr><th scope="row">In the store and on the way</th><td id="have"></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Ten days, because the store orders once a week and waits three days for the delivery.</p>
+      <p id="verdict" class="verdict"></p>
+    </section>
+
+    <section class="card" aria-labelledby="sales-title">
+      <h2 id="sales-title">Units sold per day</h2>
+      <div class="chart" id="sales-chart"></div>
+      <p class="note" id="gap" hidden></p>
+      <details><summary>Show the numbers</summary><div class="scroll" id="sales-table"></div></details>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="stock-title">
+    <h2 id="stock-title">What a better forecast saves</h2>
+    <p id="saving"></p>
+    <p class="note">Up: average value of the stock on the shelves. Right: share of demand served from it.</p>
+    <div class="chart" id="stock-chart"></div>
+    <details><summary>Show the numbers</summary><div class="scroll" id="stock-table"></div></details>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/miikoolaj/demand-forecasting">Code, method and limits on GitHub</a>.
+    Data: M5 Forecasting Accuracy, M Open Forecasting Center and Walmart, 2020 (CC BY 4.0). Product names in M5 are codes.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="chart.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

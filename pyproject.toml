@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "demand-forecasting"
+version = "0.1.0"
+description = "Daily demand forecasts for three Walmart stores (M5 data) and what they are worth in stock."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Mikołaj Kawaler" }]
+# Enough for the API, which only reads a stored plan.
+dependencies = ["numpy>=2.4", "fastapi>=0.130", "uvicorn>=0.40"]
+
+[project.optional-dependencies]
+models = [
+    "pandas>=3.0",
+    "pyarrow>=23.0",
+    "lightgbm>=4.6",
+    "matplotlib>=3.10",
+    "mlflow-skinny>=3.10",
+    "sqlalchemy>=2.0",     # MLflow keeps runs in a local SQLite file
+    "alembic>=1.16",
+    "typer>=0.20",
+]
+deep = ["torch>=2.9", "chronos-forecasting>=3.0"]
+dev = ["pytest>=9.0", "pytest-cov>=7.0", "httpx2>=2.0", "ruff>=0.15", "mypy>=2.0", "pandas-stubs"]
+
+[project.scripts]
+demand = "demand_forecasting.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "NPY"]
+ignore = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
