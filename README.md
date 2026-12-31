@@ -63,12 +63,11 @@ Its 10-day error went up, from 31.0% to 31.9%. The new forecasts are higher, whi
 ```mermaid
 flowchart LR
     M5[M5 sales, prices,<br/>calendar] --> F[Forecasts from<br/>weekly origins]
-    F --> E[Accuracy]
     F --> S[Safety margin from<br/>the model's past errors]
-    S --> R[56 days of simulated<br/>weekly ordering]
-    R --> C[Stock vs availability]
     S --> P[Nightly plan:<br/>forecasts and margins]
     P --> A[API: how much<br/>to order today]
+    S --> R[56 simulated days:<br/>stock vs availability]
+    F --> E[Accuracy]
 ```
 
 **Backtest.** Every model is refitted at five cutoffs. Between refits it gets new sales each week, as it would in production. Features are computed from sales cut at the forecast day, so they cannot use the future. [A test](tests/test_models.py) replaces all future sales with 999 and checks that no forecast changes.
